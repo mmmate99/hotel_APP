@@ -1,0 +1,75 @@
+<Window x:Class="HotelApp.Views.RoomDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Szoba adatok" Height="480" Width="440"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize"
+        Background="{StaticResource SurfaceBrush}">
+    <Border Padding="28">
+        <StackPanel>
+            <TextBlock Text="Szoba adatok" FontFamily="Georgia" FontSize="20"
+                       Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,24"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Szobaszám -->
+                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,12">
+                    <TextBlock Text="SZOBASZÁM" Style="{StaticResource FormLabel}"/>
+                    <TextBox x:Name="TxtNumber" Style="{StaticResource ModernTextBox}"/>
+                </StackPanel>
+
+                <!-- Emelet -->
+                <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,12">
+                    <TextBlock Text="EMELET" Style="{StaticResource FormLabel}"/>
+                    <TextBox x:Name="TxtFloor" Style="{StaticResource ModernTextBox}"/>
+                </StackPanel>
+
+                <!-- Típus -->
+                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,0,12">
+                    <TextBlock Text="TÍPUS" Style="{StaticResource FormLabel}"/>
+                    <ComboBox x:Name="CmbType" Style="{StaticResource ModernComboBox}">
+                        <ComboBoxItem Content="Egyágyas"/>
+                        <ComboBoxItem Content="Kétágyas"/>
+                        <ComboBoxItem Content="Suite"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- Ár -->
+                <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,12">
+                    <TextBlock Text="ÁR / ÉJ (FT)" Style="{StaticResource FormLabel}"/>
+                    <TextBox x:Name="TxtPrice" Style="{StaticResource ModernTextBox}"/>
+                </StackPanel>
+
+                <!-- Leírás -->
+                <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,0,0,12">
+                    <TextBlock Text="LEÍRÁS" Style="{StaticResource FormLabel}"/>
+                    <TextBox x:Name="TxtDesc" Style="{StaticResource ModernTextBox}" Height="60"
+                             TextWrapping="Wrap" AcceptsReturn="True"/>
+                </StackPanel>
+
+                <!-- Elérhető -->
+                <CheckBox Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3"
+                          x:Name="ChkAvailable" Content="Szoba elérhető (szabad)"
+                          FontFamily="Segoe UI" FontSize="13"
+                          Foreground="{StaticResource TextPrimaryBrush}" Margin="0,4,0,0"/>
+            </Grid>
+
+            <!-- Buttons -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+                <Button Content="Mégse" Style="{StaticResource SecondaryButton}"
+                        Click="Cancel_Click" Margin="0,0,8,0"/>
+                <Button Content="Mentés" Style="{StaticResource PrimaryButton}" Click="Save_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

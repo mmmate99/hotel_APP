@@ -1,0 +1,67 @@
+<Window x:Class="HotelApp.Views.BookingDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Új foglalás" Height="540" Width="480"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize"
+        Background="{StaticResource SurfaceBrush}">
+    <Border Padding="28">
+        <StackPanel>
+            <TextBlock Text="Foglalás rögzítése" FontFamily="Georgia" FontSize="20"
+                       Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,24"/>
+
+            <!-- Vendég -->
+            <StackPanel Margin="0,0,0,12">
+                <TextBlock Text="VENDÉG" Style="{StaticResource FormLabel}"/>
+                <ComboBox x:Name="CmbGuest" Style="{StaticResource ModernComboBox}"
+                          DisplayMemberPath="FullName"/>
+            </StackPanel>
+
+            <!-- Szoba -->
+            <StackPanel Margin="0,0,0,12">
+                <TextBlock Text="SZABAD SZOBA" Style="{StaticResource FormLabel}"/>
+                <ComboBox x:Name="CmbRoom" Style="{StaticResource ModernComboBox}"
+                          DisplayMemberPath="DisplayName" SelectionChanged="CmbRoom_Changed"/>
+            </StackPanel>
+
+            <!-- Dátumok -->
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="ÉRKEZÉS" Style="{StaticResource FormLabel}"/>
+                    <DatePicker x:Name="DpCheckIn" FontFamily="Segoe UI" FontSize="13"
+                                SelectedDateChanged="Date_Changed"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="TÁVOZÁS" Style="{StaticResource FormLabel}"/>
+                    <DatePicker x:Name="DpCheckOut" FontFamily="Segoe UI" FontSize="13"
+                                SelectedDateChanged="Date_Changed"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Összeg -->
+            <StackPanel Margin="0,0,0,12">
+                <TextBlock Text="VÁRHATÓ ÖSSZEG (FT)" Style="{StaticResource FormLabel}"/>
+                <TextBox x:Name="TxtTotal" Style="{StaticResource ModernTextBox}" IsReadOnly="True"
+                         Background="#F7F5F0" Foreground="{StaticResource AccentBrush}"
+                         FontFamily="Segoe UI Semibold"/>
+            </StackPanel>
+
+            <!-- Megjegyzés -->
+            <StackPanel Margin="0,0,0,0">
+                <TextBlock Text="MEGJEGYZÉS" Style="{StaticResource FormLabel}"/>
+                <TextBox x:Name="TxtNotes" Style="{StaticResource ModernTextBox}" Height="52"
+                         TextWrapping="Wrap" AcceptsReturn="True"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+                <Button Content="Mégse" Style="{StaticResource SecondaryButton}"
+                        Click="Cancel_Click" Margin="0,0,8,0"/>
+                <Button Content="Foglalás rögzítése" Style="{StaticResource PrimaryButton}" Click="Save_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
